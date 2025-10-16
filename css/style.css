@@ -1,0 +1,179 @@
+  /* Reset and base styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-image: url('../img/bck_img.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+  }
+
+  header, footer {
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 12px;
+
+    /* ✅ New: prevent text overflow */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  header {
+    background: linear-gradient(180deg, rgba(3, 137, 28, 0.759), rgba(1, 2, 43, 0.485));
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 6px 18px rgba(7, 30, 6, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px; /* optional, matches your card style */
+   }
+
+   .gold {
+    color: gold;
+   }
+
+   .title {
+    color: gold;
+   }
+
+   .white {
+    color: white;
+   }
+
+   #logo {
+    width: clamp(40px, 12vw, 120px);
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0; /* keeps logo from shrinking too much */
+   }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.963), rgba(255, 255, 255, 0.607));
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 100%;
+    text-align: center;
+
+    /* ✅ New: prevent text overflow */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .left {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+  
+  .right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;  
+    justify-content: center;
+   }
+
+    .profile-img {
+        width: clamp(400px, 100vw, 180px);
+        height: auto;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid rgba(255,255,255,0.12);
+        box-shadow: 0 10px 30px rgba(8,12,24,0.35);
+        margin-top: 15px;
+    }
+    
+    /* ===== Footer ===== */
+    footer {
+        width: 100%;
+        padding: 24px;
+        border-radius: 10px;
+        background: rgba(0, 102, 5, 0.599);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: #ededed;
+        margin-top: 20px; /* ensures separation from main */
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+        color: #ededed;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: gold;
+        text-shadow: 0 0 6px gold;
+    }
+
+  /* Responsive design */
+  @media (max-width: 768px) {
+    body {
+      padding: 15px;
+    }
+
+    .card {
+      padding: 20px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    header, footer, .card {
+      border-radius: 8px;
+      padding: 15px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    /* ✅ Optional: slightly smaller text for tiny screens */
+    h1, h2, p {
+      font-size: clamp(0.9rem, 4vw, 1.2rem);
+    }
+  }
